@@ -1,127 +1,56 @@
 # BuildLab — Akıllı PC Sistem Toplama Platformu
 
-BuildLab, bilgisayar toplamak isteyen kullanıcıların donanım bileşenlerini keşfetmesi, örnek ürünleri karşılaştırması ve temel uyumluluk kontrolleriyle bir sistem taslağı oluşturması için hazırlanmış çok sayfalı, responsive bir web programlama projesidir.
+BuildLab, bilgisayar toplamak isteyen kullanıcıların donanım bileşenlerini tek bir arayüzde keşfetmesi, teknik özelliklerini karşılaştırması ve temel uyumluluk kontrolleriyle örnek bir sistem taslağı oluşturması için hazırlanmış çok sayfalı ve mobil uyumlu bir web uygulamasıdır.
 
-> **Önemli:** Katalogdaki ürün adları, teknik özellikler ve fiyatlar eğitim amaçlı örnek verilerdir. Gerçek zamanlı mağaza, stok veya fiyat bilgisi sunulmaz. Uyumluluk kontrolü temel ve sınırlı kurallara dayanır; gerçek bir satın alma öncesinde üretici teknik belgeleri kontrol edilmelidir.
+> **Not:** Katalogdaki ürün adları, teknik özellikler ve fiyatlar eğitim amaçlı örnek verilerdir; gerçek mağaza, stok veya satış işlemi yapılmaz.
 
-## Canlı site
+## Canlı Site
 
-`https://halitglpr.github.io/buildlab-proje/products.html`
+- **GitHub Pages:** [https://halitglpr.github.io/buildlab-proje/](https://halitglpr.github.io/buildlab-proje/)
 
 ## Sayfalar
 
 | Dosya | Amaç |
-|---|---|
-| `index.html` | Proje tanıtımı, kullanım adımları ve öne çıkan bileşenler |
-| `products.html` | Ürün arama, kategori filtreleme ve fiyat sıralama |
-| `builder.html` | 7 bileşen kategorisiyle sistem oluşturma, bütçe ve temel uyumluluk kontrolü |
-| `compare.html` | En fazla 3 ürünü teknik özellikleriyle karşılaştırma |
-| `favorites.html` | Favori ürünleri saklama ve yeniden görüntüleme |
-| `contact.html` | Form alanı doğrulama ve demo başarı mesajı |
+| --- | --- |
+| `index.html` | Proje tanıtımı, CSS ile çizilmiş PC kasası görseli, kullanım adımları ve öne çıkan bileşenler |
+| `products.html` | 21 parçalık donanım kataloğu; kategori hapları, anlık arama (`/` kısayolu), sıralama, detay modalı ve tek tıkla sisteme ekleme |
+| `builder.html` | 7 bileşen kategorisiyle sistem oluşturma, 3 hazır sistem şablonu, canlı bütçe/Watt hesabı ve 5 kurallı uyumluluk kontrolü |
+| `compare.html` | En fazla 3 ürünü teknik özellik tablosunda yan yana karşılaştırma ve en uygun fiyat vurgusu |
+| `favorites.html` | `localStorage` ile kaydedilen favori bileşenleri görüntüleme, çıkarma ve sisteme ekleme |
+| `contact.html` | JavaScript ile alan bazlı doğrulamalı demo iletişim formu ve tarayıcıda saklanan mesaj geçmişi |
 
-## Kullanılan teknolojiler
+## Kullanılan Teknolojiler
 
-- HTML5: semantik sayfa yapısı ve erişilebilir form alanları.
-- CSS3: CSS Grid, Flexbox, değişkenler, media query ve responsive tasarım.
-- JavaScript (Vanilla): fonksiyonlar, diziler, nesneler, koşullar, döngüler, DOM manipülasyonu ve olay dinleyicileri.
-- `localStorage`: tema, favoriler, karşılaştırma listesi, sistem seçimi ve bütçe tercihini tarayıcıda saklama.
-- GitHub Pages: statik sitenin yayınlanması.
+- **HTML5:** Semantik sayfa yapısı (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`) ve erişilebilir ARIA öznitelikleri.
+- **CSS3:** CSS değişkenleri ile koyu/açık tema (*Obsidian Slate & Signal Copper*), Flexbox, CSS Grid ve 1000 px / 800 px / 540 px kırılımlı responsive `@media` sorguları.
+- **JavaScript (Vanilla ES6+):** Dizi/nesne veri modeli, dinamik DOM üretimi, olay yönetimi, form doğrulama ve uyumluluk kontrol motoru.
+- **Açık API (`fetch`):** Frankfurter API üzerinden canlı `EUR/TRY/USD` döviz kuru çekimi, çapraz kur hesabı ve açılır kur paneli (popover).
+- **`localStorage`:** Tema tercihi, favoriler, karşılaştırma listesi, sistem seçimi, bütçe, para birimi, çevrimdışı kur önbelleği ve iletişim geçmişi.
 
-## Öne çıkan etkileşimler
+## Öne Çıkan Özellikler
 
-1. **Ürün kataloğu:** Ürün adına/markaya göre arama, kategori filtreleme ve fiyata göre sıralama.
-2. **Favoriler:** Kalp düğmesiyle ürün ekleme/çıkarma; sayfa yenilendiğinde kayıtların korunması.
-3. **Karşılaştırma:** Üç ürüne kadar seçim; özellikleri tablo halinde yan yana gösterme.
-4. **Sistem toplayıcı:** İşlemci, ekran kartı, anakart, RAM, depolama, güç kaynağı ve kasa seçimi.
-5. **Temel uyumluluk:** İşlemci-anakart soketi, RAM-anakart bellek türü, ekran kartı-kasa uzunluğu, güç kaynağı kapasitesi ve anakart-kasa form faktörü için örnek kontroller.
-6. **Bütçe:** Seçilen parçaların toplamını hesaplama ve girilen bütçeyle karşılaştırma.
-7. **İletişim formu:** Boş/hatalı alanları kontrol etme, alan bazında uyarı gösterme.
-8. **Tema:** Açık/koyu tema tercihini kaydetme.
+1. **Canlı Döviz Kuru ve Para Birimi Çevirici:** Üst menüdeki açılır kur panelinden `₺ TL`, `$ USD` ve `€ EUR` arasında anlık geçiş yapılır; internet kesildiğinde tarayıcıdaki son kayıtlı kur ile çalışmaya devam eder.
+2. **Ürün Kataloğu ve Detay Modalı:** Kartlara veya **İncele** düğmesine tıklandığında ürünün tüm teknik özelliklerini gösteren pencere açılır (`ESC` tuşu ile kapatılabilir).
+3. **Sistem Toplayıcı, Hazır Şablonlar ve Watt Ölçer:** 3 hazır sistem şablonu tek tıkla yüklenebilir; seçilen parçalara göre soket, DDR bellek tipi, GPU uzunluğu, kasa form faktörü ve tahmini Watt/PSU kapasitesi otomatik denetlenir.
+4. **Karşılaştırma ve Favoriler:** Ürünler 3 adede kadar yan yana teknik tabloda kıyaslanır, en avantajlı fiyat vurgulanır ve favoriler sayfa yenilense de korunur.
+5. **Doğrulamalı İletişim Formu:** Boş veya hatalı alanlarda anlık uyarı verilir; geçerli demo mesajları tarayıcı geçmişinde listelenip silinebilir.
 
-## Kurulum ve yerelde çalıştırma
-
-1. Bu klasörü bilgisayarına çıkar.
-2. Visual Studio Code ile `buildlab` klasörünü aç.
-3. `index.html` dosyasını Live Server ile çalıştır veya dosyayı tarayıcıda aç.
-4. Tüm sayfaların menü bağlantılarını, formunu ve ürün etkileşimlerini dene.
-5. Tarayıcı geliştirici araçlarında Console sekmesini kontrol et.
-
-Harici bir paket veya derleme adımı gerekmez. Google Fonts bağlantısı internet olduğunda özel yazı tipini yükler; bağlantı yoksa sistem yazı tipleri kullanılır.
-
-## GitHub Pages ile yayınlama
-
-1. GitHub'da `buildlab` isimli **Public** bir repository oluştur.
-2. Bu klasörün içindeki dosya ve klasörleri repository köküne yükle.
-3. GitHub repository → **Settings → Pages** bölümünü aç.
-4. **Deploy from a branch** seç; branch olarak `main`, klasör olarak `/ (root)` belirle ve kaydet.
-5. GitHub Pages bağlantısı oluştuğunda README'deki canlı site adresini güncelle.
-6. Yayınlanan sitede tüm sayfaları ve görselleri tekrar kontrol et.
-
-Terminal ile yükleme yapmak istersen, repository adresini kendininkine göre değiştir:
-
-```bash
-git init
-git add .
-git commit -m "BuildLab ilk proje sürümü"
-git branch -M main
-git remote add origin https://github.com/KULLANICI-ADINIZ/buildlab.git
-git push -u origin main
-```
-
-Sonraki güncellemeler:
-
-```bash
-git add .
-git commit -m "Ürün filtreleme ve mobil düzen güncellendi"
-git push
-```
-
-## Proje klasör yapısı
+## Proje Klasör Yapısı
 
 ```text
-buildlab/
+buildlab-proje/
 ├── index.html
 ├── products.html
 ├── builder.html
 ├── compare.html
 ├── favorites.html
 ├── contact.html
+├── README.md
 ├── css/
 │   └── style.css
 ├── js/
 │   ├── products.js
 │   └── main.js
-├── images/
-│   ├── favicon.svg
-│   ├── cpu.svg
-│   ├── gpu.svg
-│   ├── motherboard.svg
-│   ├── ram.svg
-│   ├── storage.svg
-│   ├── psu.svg
-│   └── case.svg
-└── docs/
-    ├── proje-raporu-taslagi.md
-    └── sunum-notlari.md
-```
-
-## Erişilebilirlik ve test notları
-
-- Görsellerde açıklayıcı `alt` metinleri kullanılmıştır.
-- Menü, düğme ve form alanlarında erişilebilir etiketler bulunur.
-- Mobil görünüm için birden fazla media query tanımlanmıştır.
-- Form sonuçları `aria-live`/`role="status"` ile duyurulur.
-- Azaltılmış hareket tercihi için `prefers-reduced-motion` kuralı eklenmiştir.
-- Teslimden önce gerçek cihaz/Chrome mobil görünüm testi ve Console kontrolü yapılmalıdır.
-
-## Akademik şeffaflık
-
-Bu proje taslağının ilk kod ve tasarım üretiminde yapay zekâ desteği kullanılmıştır. Öğrenci; kodu kendi bilgisayarında çalıştırmalı, test etmeli, kullandığı kod bölümlerini anlamalı, gerekli kişisel düzenlemeleri yapmalı ve dersin akademik etik kuralları doğrultusunda yapay zekâ desteğini raporda belirtmelidir. Örnek ürün ve fiyat verileri gerçek ticari veri değildir.
-
-## Eklenen Gelişmiş Özellikler (v2)
-
-- **Canlı Döviz Kuru API'si (`fetch`):** Frankfurter API üzerinden anlık `EUR/TRY/USD` kurlarını çeker; üst menüdeki açılır kur panelinde (popover) canlı `1 $` ve `1 €` kurlarını, manuel yenileme düğmesini ve `TL / USD / EUR` para birimi çeviricisini sunar. İnternet kesilirse tarayıcıdaki son kayıtlı kur (`localStorage`) veya tahmini kur ile uyarı vererek çalışmaya devam eder.
-- **Ürün Detay Modalı:** Kartlara veya "İncele" düğmesine tıklandığında ürünün tüm teknik özelliklerini gösteren erişilebilir pencere açılır (`ESC` tuşu ile kapatılabilir).
-- **Gerçek "Sisteme Ekle" Akışı:** Katalog, ana sayfa ve favorilerdeki "+ Sisteme ekle" düğmeleri ürünü doğrudan `localStorage` üzerinden sistem toplayıcıdaki ilgili yuvaya kaydeder ve üst menüdeki `0/7` sayacını günceller.
-- **Hazır Sistem Şablonları ve Watt Ölçer:** `builder.html` sayfasında tek tıkla yüklenebilen 3 uyumlu hazır sistem şablonu, canlı tahmini Watt tüketim göstergesi ve sistem performans profili eklendi.
-- **Akıllı Karşılaştırma & İletişim Geçmişi:** Karşılaştırma tablosunda en avantajlı fiyat otomatik vurgulanır, farklı kategori seçildiğinde kullanıcı bilgilendirilir. İletişim formundan gönderilen demo mesajlar `localStorage` geçmişinde listelenip silinebilir.
+└── images/
+    ├── favicon.svg
+    └── (21 adet donanım ürün fotoğrafı - .jpg)
