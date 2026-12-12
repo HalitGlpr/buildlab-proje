@@ -6,9 +6,7 @@ BuildLab, bilgisayar toplamak isteyen kullanıcıların donanım bileşenlerini 
 
 ## Canlı site
 
-GitHub Pages yayını yapıldıktan sonra bu alana bağlantı ekleyin:
-
-`https://KULLANICI-ADINIZ.github.io/buildlab/`
+`https://halitglpr.github.io/buildlab-proje/products.html`
 
 ## Sayfalar
 
