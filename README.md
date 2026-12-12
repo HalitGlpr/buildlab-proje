@@ -35,6 +35,15 @@ BuildLab, bilgisayar toplamak isteyen kullanıcıların donanım bileşenlerini 
 4. **Karşılaştırma ve Favoriler:** Ürünler 3 adede kadar yan yana teknik tabloda kıyaslanır, en avantajlı fiyat vurgulanır ve favoriler sayfa yenilense de korunur.
 5. **Doğrulamalı İletişim Formu:** Boş veya hatalı alanlarda anlık uyarı verilir; geçerli demo mesajları tarayıcı geçmişinde listelenip silinebilir.
 
+## Ekran Görüntüleri
+
+| Masaüstü Görünümü | Mobil Görünümü |
+| --- | --- |
+| ![Ana Sayfa Masaüstü](images/anasayfa1.jpg) | ![Ana Sayfa Mobil](images/mobile.jpeg) |
+| ![Sistem Toplayıcı Masaüstü](images/sistem.jpg) | ![Ürün Kataloğu Mobil](images/mobile2.jpeg) |
+
+
+
 ## Proje Klasör Yapısı
 
 ```text
