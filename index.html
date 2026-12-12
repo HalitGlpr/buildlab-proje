@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="BuildLab ile bilgisayar parçalarını keşfet, karşılaştır ve kendi sistemini oluştur." />
+  <title>BuildLab — Akıllı PC Sistem Toplama</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/products.js" defer="defer"></script>
+  <script src="js/main.js" defer="defer"></script>
+</head>
+<body data-page="home">
+  <!-- Üst Duyuru Çubuğu -->
+  <div class="announcement">
+    <span class="announcement-dot"></span>
+    <span>Kendi sistemini kurmanın daha akıllı yolu</span>
+    <span class="announcement-separator">·</span>
+    <a href="builder.html">Sistem toplayıcıyı keşfet <span aria-hidden="true">↗</span></a>
+  </div>
+  <!-- Ortak Üst Menü (Header & Nav) -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="BuildLab ana sayfa">
+        <span class="brand-mark">B<span>L</span></span>
+        <span class="brand-name">build<span>lab</span><small>PC CONFIGURATOR</small></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="Ana menü">
+        <a href="index.html" data-nav="home">Ana Sayfa</a>
+        <a href="products.html" data-nav="products">Ürünler</a>
+        <a href="builder.html" data-nav="builder">Sistem Topla <span class="nav-count" id="build-count">0/7</span></a>
+        <a href="compare.html" data-nav="compare">Karşılaştır <span class="nav-count" id="compare-count">0</span></a>
+        <a href="favorites.html" data-nav="favorites">Favoriler <span class="nav-count" id="favorite-count">0</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-contact" href="contact.html" data-nav="contact">İletişim <span aria-hidden="true">↗</span></a>
+        <!-- Canlı Kur & Para Birimi Popover Widget'ı -->
+        <div class="fx-widget" id="fx-widget">
+          <button type="button" class="fx-trigger" id="fx-trigger" aria-expanded="false" aria-controls="fx-popover" title="Para birimi ve canlı döviz kuru">
+            <span class="fx-dot" id="fx-dot"></span>
+            <span class="fx-code" id="fx-trigger-label">₺ TRY</span>
+            <span class="fx-caret" aria-hidden="true">▾</span>
+          </button>
+
+          <div class="fx-popover hidden" id="fx-popover" role="dialog" aria-label="Para birimi ve canlı kur paneli">
+            <div class="fx-pop-head">
+              <div>
+                <span class="fx-pop-kicker">CANLI KUR ÇEVİRİCİ</span>
+                <small class="fx-pop-status" id="fx-status-text">Canlı kurlar yükleniyor...</small>
+              </div>
+              <button type="button" class="fx-refresh-btn" id="fx-refresh" aria-label="Kurları yenile" title="Kurları yenile">↻</button>
+            </div>
+
+            <div class="fx-options" role="radiogroup" aria-label="Para birimi seç">
+              <button type="button" class="fx-option is-active" data-currency="TRY" role="radio" aria-checked="true">
+                <span class="fx-sym">₺</span>
+                <span class="fx-meta"><strong>Türk Lirası</strong><small>Baz katalog fiyatı</small></span>
+                <span class="fx-rate-val">TRY</span>
+              </button>
+              <button type="button" class="fx-option" data-currency="USD" role="radio" aria-checked="false">
+                <span class="fx-sym">$</span>
+                <span class="fx-meta"><strong>Amerikan Doları</strong><small id="fx-usd-rate">1 $ ≈ — ₺</small></span>
+                <span class="fx-rate-val">USD</span>
+              </button>
+              <button type="button" class="fx-option" data-currency="EUR" role="radio" aria-checked="false">
+                <span class="fx-sym">€</span>
+                <span class="fx-meta"><strong>Euro</strong><small id="fx-eur-rate">1 € ≈ — ₺</small></span>
+                <span class="fx-rate-val">EUR</span>
+              </button>
+            </div>
+
+            <div class="fx-pop-foot">
+              <span id="fx-source-note">Frankfurter API · Çevrimdışı önbellek</span>
+            </div>
+          </div>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Açık temaya geç" title="Temayı değiştir">
+          <span class="theme-icon">◐</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Bölümü -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> DONANIMINI TANI, GÜCÜNÜ KUR</div>
+          <h1>Bilgisayarını<br /><span class="hero-highlight">kendin tasarla.</span></h1>
+          <p class="hero-lead">Doğru parçaları seç, uyumluluğu kontrol et ve bütçene en uygun sistemi tek bir yerde oluştur.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="builder.html">Sistemini oluşturmaya başla <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-quiet" href="products.html">Parçaları keşfet <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-proof">
+            <div class="proof-avatars"><span>CPU</span><span>GPU</span><span>RAM</span></div>
+            <div>
+              <strong>7 bileşen kategorisi</strong>
+              <small>Tek ekranda, kolay seçim</small>
+            </div>
+            <span class="proof-divider"></span>
+            <div>
+              <strong>Akıllı kontrol</strong>
+              <small>Uyumluluk &amp; Watt analizi</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="BuildLab bilgisayar sistem görseli">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-chip chip-top">
+            <span class="chip-icon">✳</span>
+            <span><small>PERFORMANS</small><strong>Sana göre</strong></span>
+          </div>
+          <div class="pc-tower">
+            <div class="tower-top"></div>
+            <div class="tower-frame">
+              <div class="tower-glass">
+                <div class="gpu-bar"><span>BUILD / 01</span><b>GEFORCE</b></div>
+                <div class="fan fan-a"><i></i></div>
+                <div class="fan fan-b"><i></i></div>
+                <div class="fan fan-c"><i></i></div>
+                <div class="ram-light"></div>
+                <div class="cable-line"></div>
+              </div>
+              <div class="tower-front">
+                <div class="front-glow"></div>
+                <div class="front-grill"></div>
+                <span class="front-logo">BL</span>
+              </div>
+            </div>
+            <div class="tower-feet"></div>
+          </div>
+          <div class="hero-chip chip-bottom">
+            <span class="chip-pulse"></span>
+            <span><small>SİSTEM DURUMU</small><strong>Kuruluma hazır</strong></span>
+            <span class="chip-check">✓</span>
+          </div>
+          <div class="visual-caption">YOUR BUILD. YOUR RULES.<span>01 / 03</span></div>
+        </div>
+      </div>
+
+      <div class="hero-bottom container">
+        <span>HARDWARE, MADE SIMPLE.</span>
+        <div class="hero-bottom-line"></div>
+        <span>01 — 06</span>
+      </div>
+    </section>
+
+    <!-- Nasıl Çalışır Bölümü -->
+    <section class="section-pad" id="how-it-works">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> NASIL ÇALIŞIR?</div>
+            <h2>İyi bir sistem,<br /><span class="muted-heading">doğru seçimle başlar.</span></h2>
+          </div>
+          <p>Teknik detayların arasında kaybolmadan, ihtiyacına uygun parçaları seçmen için sade bir deneyim.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <div class="step-icon">⌕</div>
+            <h3>Parçalarını keşfet</h3>
+            <p>İşlemci, ekran kartı ve diğer bileşenleri detaylı teknik kartlarıyla incele, tek tıkla sisteme ekle.</p>
+            <a href="products.html" class="text-link">Ürünlere göz at <span>↗</span></a>
+          </article>
+
+          <article class="step-card step-featured">
+            <span class="step-number">02</span>
+            <div class="step-icon">⌘</div>
+            <h3>Sistemini oluştur</h3>
+            <p>Hazır şablonlardan başla veya parçalarını tek tek seç; BuildLab toplam fiyatı, Watt ihtiyacını ve uyumluluğu kontrol etsin.</p>
+            <a href="builder.html" class="text-link">Toplayıcıyı aç <span>↗</span></a>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <div class="step-icon">⇄</div>
+            <h3>Karşılaştır ve kaydet</h3>
+            <p>Alternatif ürünleri yan yana değerlendir, canlı kur çeviriciyle incele ve favorilerini sakla.</p>
+            <a href="compare.html" class="text-link">Karşılaştırmaya git <span>↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Öne Çıkan Parçalar -->
+    <section class="featured-section section-pad">
+      <div class="container">
+        <div class="section-heading compact-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> ÖNE ÇIKAN PARÇALAR</div>
+            <h2>Güçlü parçalar.<br /><span class="muted-heading">Akıllı seçimler.</span></h2>
+          </div>
+          <a class="btn btn-outline" href="products.html">Tüm ürünleri gör <span>↗</span></a>
+        </div>
+        <div class="product-grid" id="home-products"></div>
+        <div class="featured-note">
+          <span class="note-mark">i</span> Gösterilen ürün ve fiyatlar örnek proje verileridir; döviz karşılıkları açık API üzerinden anlık hesaplanır.
+        </div>
+      </div>
+    </section>
+
+    <!-- Çağrı (CTA) Bölümü -->
+    <section class="cta-section">
+      <div class="container cta-inner">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> SIRADAKİ ADIM SENİN</div>
+          <h2>Hayalindeki sistem<br /><span>birkaç seçim uzağında.</span></h2>
+        </div>
+        <a class="btn btn-light" href="builder.html">BuildLab ile başla <span>↗</span></a>
+        <div class="cta-decoration">BL<span>—</span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ortak Alt Bilgi (Footer) -->
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="index.html">
+        <span class="brand-mark">B<span>L</span></span>
+        <span class="brand-name">build<span>lab</span><small>PC CONFIGURATOR</small></span>
+      </a>
+      <p>Bilgisayar toplama sürecini daha anlaşılır, daha düzenli ve daha keyifli hale getir.</p>
+      <div class="footer-links">
+        <a href="products.html">Ürünler</a>
+        <a href="builder.html">Sistem Topla</a>
+        <a href="compare.html">Karşılaştır</a>
+        <a href="contact.html">İletişim</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 BuildLab. MBLP213 Web Programlama final projesi olarak hazırlanmıştır.</span>
+      <span>DESIGNED TO BUILD BETTER.</span>
+    </div>
+  </footer>
+
+  <!-- Ürün Detay Modalı -->
+  <div class="modal-backdrop hidden" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Ürün Detayları</h3>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Pencereyi kapat">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Anlık Bildirim Alanı (Toast) -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

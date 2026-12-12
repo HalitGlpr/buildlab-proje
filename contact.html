@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="BuildLab proje sitesiyle ilgili görüş ve önerilerini ilet." />
+  <title>İletişim — BuildLab</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/products.js" defer="defer"></script>
+  <script src="js/main.js" defer="defer"></script>
+</head>
+<body data-page="contact">
+  <!-- Üst Duyuru Çubuğu -->
+  <div class="announcement">
+    <span class="announcement-dot"></span>
+    <span>Kendi sistemini kurmanın daha akıllı yolu</span>
+    <span class="announcement-separator">·</span>
+    <a href="index.html">Ana sayfaya dön <span aria-hidden="true">↗</span></a>
+  </div>
+  <!-- Ortak Üst Menü (Header & Nav) -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="BuildLab ana sayfa">
+        <span class="brand-mark">B<span>L</span></span>
+        <span class="brand-name">build<span>lab</span><small>PC CONFIGURATOR</small></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="Ana menü">
+        <a href="index.html" data-nav="home">Ana Sayfa</a>
+        <a href="products.html" data-nav="products">Ürünler</a>
+        <a href="builder.html" data-nav="builder">Sistem Topla <span class="nav-count" id="build-count">0/7</span></a>
+        <a href="compare.html" data-nav="compare">Karşılaştır <span class="nav-count" id="compare-count">0</span></a>
+        <a href="favorites.html" data-nav="favorites">Favoriler <span class="nav-count" id="favorite-count">0</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-contact" href="contact.html" data-nav="contact">İletişim <span aria-hidden="true">↗</span></a>
+        <!-- Canlı Kur & Para Birimi Popover Widget'ı -->
+        <div class="fx-widget" id="fx-widget">
+          <button type="button" class="fx-trigger" id="fx-trigger" aria-expanded="false" aria-controls="fx-popover" title="Para birimi ve canlı döviz kuru">
+            <span class="fx-dot" id="fx-dot"></span>
+            <span class="fx-code" id="fx-trigger-label">₺ TRY</span>
+            <span class="fx-caret" aria-hidden="true">▾</span>
+          </button>
+
+          <div class="fx-popover hidden" id="fx-popover" role="dialog" aria-label="Para birimi ve canlı kur paneli">
+            <div class="fx-pop-head">
+              <div>
+                <span class="fx-pop-kicker">CANLI KUR ÇEVİRİCİ</span>
+                <small class="fx-pop-status" id="fx-status-text">Canlı kurlar yükleniyor...</small>
+              </div>
+              <button type="button" class="fx-refresh-btn" id="fx-refresh" aria-label="Kurları yenile" title="Kurları yenile">↻</button>
+            </div>
+
+            <div class="fx-options" role="radiogroup" aria-label="Para birimi seç">
+              <button type="button" class="fx-option is-active" data-currency="TRY" role="radio" aria-checked="true">
+                <span class="fx-sym">₺</span>
+                <span class="fx-meta"><strong>Türk Lirası</strong><small>Baz katalog fiyatı</small></span>
+                <span class="fx-rate-val">TRY</span>
+              </button>
+              <button type="button" class="fx-option" data-currency="USD" role="radio" aria-checked="false">
+                <span class="fx-sym">$</span>
+                <span class="fx-meta"><strong>Amerikan Doları</strong><small id="fx-usd-rate">1 $ ≈ — ₺</small></span>
+                <span class="fx-rate-val">USD</span>
+              </button>
+              <button type="button" class="fx-option" data-currency="EUR" role="radio" aria-checked="false">
+                <span class="fx-sym">€</span>
+                <span class="fx-meta"><strong>Euro</strong><small id="fx-eur-rate">1 € ≈ — ₺</small></span>
+                <span class="fx-rate-val">EUR</span>
+              </button>
+            </div>
+
+            <div class="fx-pop-foot">
+              <span id="fx-source-note">Frankfurter API · Çevrimdışı önbellek</span>
+            </div>
+          </div>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Açık temaya geç" title="Temayı değiştir">
+          <span class="theme-icon">◐</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> LET'S TALK / 05</div>
+          <h1>Bir fikrin mi <span class="hero-highlight">var?</span></h1>
+          <p>Görüş, öneri veya proje hakkındaki düşüncelerini paylaş. Her geri bildirim daha iyi bir deneyim için değerli.</p>
+        </div>
+        <div class="page-hero-aside">
+          <span class="aside-big">✳</span>
+          <span class="aside-label">GERİ BİLDİRİM<br />ALANI</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad contact-section">
+      <div class="container contact-layout">
+        <div class="contact-aside">
+          <div class="eyebrow"><span class="eyebrow-line"></span> İLETİŞİM FORMU</div>
+          <h2>Mesajını<br /><span class="muted-heading">bize ilet.</span></h2>
+          <p>Bu form proje demosu kapsamında çalışır. Gönderdiğin mesajlar tarayıcında (localStorage) saklanır; sayfa yenilense bile geçmişte görüntülenebilir.</p>
+
+          <div class="contact-detail">
+            <span class="contact-detail-icon">↗</span>
+            <div>
+              <small>PROJE</small>
+              <strong>BuildLab — PC Configurator</strong>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <span class="contact-detail-icon">⌘</span>
+            <div>
+              <small>TEKNOLOJİLER</small>
+              <strong>HTML5 · CSS3 · JS · API · localStorage</strong>
+            </div>
+          </div>
+
+          <!-- Kayıtlı Gönderimler -->
+          <div class="saved-messages-box">
+            <div class="saved-messages-head">
+              <h3>Gönderdiğin Mesajlar</h3>
+              <span class="nav-count" id="messages-count">0</span>
+            </div>
+            <div class="saved-messages-list" id="saved-messages-list"></div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <form id="contact-form" novalidate="novalidate">
+            <div class="form-row">
+              <label for="contact-name">
+                Ad Soyad <span>*</span>
+                <input id="contact-name" name="name" type="text" placeholder="Adını ve soyadını yaz" autocomplete="name" required="required" />
+                <small class="field-error" id="name-error"></small>
+              </label>
+
+              <label for="contact-email">
+                E-posta <span>*</span>
+                <input id="contact-email" name="email" type="email" placeholder="ornek@mail.com" autocomplete="email" required="required" />
+                <small class="field-error" id="email-error"></small>
+              </label>
+            </div>
+
+            <label for="contact-topic">
+              Konu <span>*</span>
+              <select id="contact-topic" name="topic" required="required">
+                <option value="">Bir konu seç</option>
+                <option>Proje hakkında</option>
+                <option>Ürün önerisi</option>
+                <option>Hata bildirimi</option>
+                <option>Diğer</option>
+              </select>
+              <small class="field-error" id="topic-error"></small>
+            </label>
+
+            <label for="contact-message">
+              Mesajın <span>*</span>
+              <textarea id="contact-message" name="message" rows="5" placeholder="Mesajını en az 10 karakter olacak şekilde yaz..." required="required"></textarea>
+              <small class="field-error" id="message-error"></small>
+            </label>
+
+            <label class="checkbox-label" for="contact-consent">
+              <input id="contact-consent" name="consent" type="checkbox" required="required" />
+              <span>Bu formun eğitim amaçlı demo olduğunu ve verilerin yalnızca kendi tarayıcımda (localStorage) saklandığını anladım.</span>
+            </label>
+            <small class="field-error" id="consent-error"></small>
+
+            <button class="btn btn-primary btn-full" type="submit">Mesajı gönder <span>↗</span></button>
+
+            <div class="form-success hidden" id="form-success" role="status">
+              <strong>Mesajın kaydedildi!</strong>
+              <p>Form doğrulaması başarıyla tamamlandı ve demo mesajın sol taraftaki geçmiş listesine eklendi.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ortak Alt Bilgi (Footer) -->
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="index.html">
+        <span class="brand-mark">B<span>L</span></span>
+        <span class="brand-name">build<span>lab</span><small>PC CONFIGURATOR</small></span>
+      </a>
+      <p>Bilgisayar toplama sürecini daha anlaşılır, daha düzenli ve daha keyifli hale getir.</p>
+      <div class="footer-links">
+        <a href="products.html">Ürünler</a>
+        <a href="builder.html">Sistem Topla</a>
+        <a href="compare.html">Karşılaştır</a>
+        <a href="contact.html">İletişim</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 BuildLab. MBLP213 Web Programlama final projesi olarak hazırlanmıştır.</span>
+      <span>DESIGNED TO BUILD BETTER.</span>
+    </div>
+  </footer>
+
+  <!-- Ürün Detay Modalı -->
+  <div class="modal-backdrop hidden" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Ürün Detayları</h3>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Pencereyi kapat">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Anlık Bildirim Alanı (Toast) -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
